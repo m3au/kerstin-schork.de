@@ -34,11 +34,59 @@ jobs:
         run: npx playwright install chromium --with-deps
       - run: npm run test:e2e
       - name: Commit static site
+        working-directory: .
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html impressum/ datenschutz/ barrierefreiheit/ _next/ images/ robots.txt sitemap.xml manifest.webmanifest icon.svg og.jpg CNAME 2>/dev/null || true
+          ADD_PATHS=(
+            index.html index.txt
+            404.html 404/
+            impressum/ datenschutz/ barrierefreiheit/
+            _next/ images/ fonts/
+            robots.txt sitemap.xml manifest.webmanifest
+            icon.svg og.jpg CNAME .nojekyll
+          )
+          EXISTING=()
+          for p in "${ADD_PATHS[@]}"; do
+            if [ -e "$p" ]; then EXISTING+=("$p"); fi
+          done
+          git add -A -- "${EXISTING[@]}"
           git add -u
+          python3 <<'PY'
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def git_names(*args: str) -> set[str]:
+              proc = subprocess.run(
+                  ["git", *args],
+                  check=True,
+                  capture_output=True,
+                  text=True,
+              )
+              return {line.strip() for line in proc.stdout.splitlines() if line.strip()}
+
+          indexed = git_names("ls-files") | git_names("diff", "--cached", "--name-only")
+          asset_re = re.compile(r'/_next/static/[^"\'\s\\]+\.(?:js|css)')
+          missing: list[tuple[str, str]] = []
+
+          for rel in sorted(indexed):
+              if rel.startswith("site/") or not rel.endswith(".html"):
+                  continue
+              html = Path(rel).read_text(encoding="utf-8", errors="replace")
+              for match in asset_re.finditer(html):
+                  asset = match.group(0).lstrip("/")
+                  if asset not in indexed:
+                      missing.append((rel, asset))
+
+          if missing:
+              print("Static asset guard failed — HTML references missing from git index/staging:", file=sys.stderr)
+              for page, asset in missing:
+                  print(f"  {page}: {asset}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Static asset guard OK ({len(indexed)} indexed paths).")
+          PY
           git diff --staged --quiet && echo "No site changes to deploy." && exit 0
           git commit -m "Deploy live site from site/ build"
           git push
