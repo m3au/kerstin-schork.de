@@ -2,7 +2,6 @@ import { readFile, readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const repoRoot = path.resolve(import.meta.dirname, "../..");
-const previewRoot = path.join(repoRoot, "v2");
 const productionIndex = path.join(repoRoot, "index.html");
 const robotsPath = path.join(repoRoot, "robots.txt");
 const sitemapPath = path.join(repoRoot, "sitemap.xml");
@@ -12,8 +11,12 @@ async function walk(dir) {
   const files = [];
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) files.push(...(await walk(full)));
-    else if (entry.name.endsWith(".html")) files.push(full);
+    if (entry.isDirectory()) {
+      if (entry.name === "v2" || entry.name === "site" || entry.name === ".git") continue;
+      files.push(...(await walk(full)));
+    } else if (entry.name.endsWith(".html")) {
+      files.push(full);
+    }
   }
   return files;
 }
@@ -35,15 +38,9 @@ function hasFileExtension(href) {
   return /\.[a-z0-9]{2,5}$/i.test(href.replace(/\/$/, ""));
 }
 
-/** Resolve href as served from site root (GitHub Pages). */
 function localPathForHref(href) {
   if (!href.startsWith("/")) return null;
-  if (href.startsWith("/v2/") || href === "/v2") {
-    const sub = href.replace(/^\/v2\/?/, "") || "";
-    if (!sub) return path.join(previewRoot, "index.html");
-    if (hasFileExtension(sub)) return path.join(previewRoot, sub);
-    return path.join(previewRoot, sub, "index.html");
-  }
+  if (href.startsWith("/v2/") || href === "/v2") return null;
   const clean = href.replace(/\/$/, "") || "/";
   if (clean === "/") return productionIndex;
   if (hasFileExtension(clean)) return path.join(repoRoot, clean.slice(1));
@@ -66,38 +63,24 @@ if (!(await fileOk(productionIndex))) {
   failed = true;
 }
 
-const htmlFiles = await walk(previewRoot);
+const htmlFiles = await walk(repoRoot);
 const toCheck = new Set();
 const external = new Set();
 
 for (const file of htmlFiles) {
+  if (file.includes(`${path.sep}v2${path.sep}`)) continue;
   const html = await readFile(file, "utf8");
-  if (file.endsWith(`${path.sep}index.html`) && file.includes(`${path.sep}v2${path.sep}`)) {
-    if (!html.includes("noindex")) {
-      console.error(`NO noindex on ${path.relative(repoRoot, file)}`);
-      failed = true;
-    }
-  }
   for (const href of extractLinks(html)) {
     if (isSkippable(href)) continue;
     if (href.startsWith("http")) external.add(href);
     else if (href.startsWith("/")) {
+      if (href.startsWith("/v2")) {
+        console.error(`Legacy /v2/ link in ${path.relative(repoRoot, file)}: ${href}`);
+        failed = true;
+        continue;
+      }
       const local = localPathForHref(href);
       if (local) toCheck.add(local);
-      if (
-        file.startsWith(previewRoot) &&
-        href.startsWith("/") &&
-        !href.startsWith("/v2/") &&
-        href !== "/v2" &&
-        !hasFileExtension(href) &&
-        !href.startsWith("/#")
-      ) {
-        const legal = ["/impressum/", "/datenschutz/", "/barrierefreiheit/"];
-        if (!legal.includes(href.endsWith("/") ? href : `${href}/`)) {
-          console.error(`V2 page links outside preview: ${href} in ${path.relative(repoRoot, file)}`);
-          failed = true;
-        }
-      }
     }
   }
 }
@@ -110,14 +93,19 @@ for (const local of [...toCheck].sort()) {
 }
 
 const robots = await readFile(robotsPath, "utf8");
-if (!robots.includes("Disallow: /v2/")) {
-  console.error("robots.txt missing Disallow: /v2/");
+if (robots.includes("Disallow: /v2/")) {
+  console.error("robots.txt still disallows /v2/ — remove after retiring preview");
   failed = true;
 }
 
 const sitemap = await readFile(sitemapPath, "utf8");
 if (sitemap.includes("/v2/")) {
   console.error("sitemap.xml must not list /v2/ URLs");
+  failed = true;
+}
+
+if (await fileOk(path.join(repoRoot, "v2", "index.html"))) {
+  console.error("/v2/ preview folder should be removed");
   failed = true;
 }
 
@@ -131,5 +119,5 @@ for (const url of [...external].sort()) {
 
 if (failed) process.exit(1);
 console.log(
-  `Link check OK: production root intact, ${toCheck.size} resolved targets, ${external.size} external URLs, /v2 noindex + robots disallow`,
+  `Link check OK: ${toCheck.size} internal targets, ${external.size} external URLs, no /v2/ references`,
 );

@@ -1,4 +1,4 @@
-/** Matches `basePath` in next.config.ts (preview at /v2/). */
+/** Live site is served from `/` (no basePath). */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function withBasePath(pathname: string): string {

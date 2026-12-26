@@ -24,11 +24,11 @@ jobs:
         run: npm test
       - name: Build static export
         run: npm run build
-      - name: Sync preview to /v2 (keep production / untouched)
+      - name: Sync export to site root
         run: npm run export:sync
       - name: Install Playwright
         run: npx playwright install chromium --with-deps
       - name: E2E tests
         run: npm run test:e2e
-      - name: Link checks (export)
+      - name: Link checks
         run: npm run check:links

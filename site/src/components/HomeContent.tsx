@@ -1,5 +1,4 @@
 import { ContactForm } from "@/components/ContactForm";
-import { CtaActions } from "@/components/CtaActions";
 import { FaqList } from "@/components/FaqList";
 import { Reveal } from "@/components/Reveal";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -7,7 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialForm } from "@/components/TestimonialForm";
 import { FAQ_ITEMS } from "@/content/faq";
 import { withBasePath } from "@/lib/paths";
-import { SITE } from "@/lib/site";
+import { SITE, sitePublicUrl } from "@/lib/site";
 
 const schema = {
   "@context": "https://schema.org",
@@ -15,7 +14,7 @@ const schema = {
   name: SITE.name,
   description:
     "Mobile private Wundversorgung und produktneutrale Wundberatung im Raum Miltenberg und Amorbach.",
-  url: SITE.url,
+  url: sitePublicUrl(),
   telephone: SITE.phoneDisplay,
   email: SITE.email,
   image: `https://kerstin-schork.de${withBasePath("/images/kerstin-portrait.jpg")}`,
@@ -42,23 +41,31 @@ export function HomeContent() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
 
-        <section className="hero hero--editorial">
+        <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">
-                Kerstin Schork · Examinierte Altenpflegefachkraft &amp; Wundexpertin ICW
-              </p>
-              <h1>Mobile Wundversorgung in Miltenberg und Umgebung</h1>
-              <p className="hero-provider">{SITE.name}</p>
+              <p className="eyebrow">Private mobile Wundversorgung in Miltenberg</p>
+              <h1>
+                Kerstin Schork
+                <em>
+                  <span>Examinierte Altenpflegefachkraft</span>
+                  <span>ICW-zertifizierte Wundexpertin</span>
+                </em>
+              </h1>
               <p className="lede">
-                Fachgerechte Wundversorgung bei Ihnen zu Hause – persönlich, zuverlässig und nach
-                ärztlicher Verordnung.
+                Ich komme persönlich zu Ihnen nach Hause im Raum{" "}
+                <strong>Miltenberg und Umgebung</strong>. Die Versorgung bleibt ruhig und aufmerksam.
+                Termine nach Vereinbarung.
               </p>
-              <p className="hero-summary">
-                Privatleistung für zu Hause · <strong>{SITE.region}</strong> · Termine nach
-                Vereinbarung
-              </p>
-              <CtaActions />
+              <p className="private-note">Privatleistung · Konditionen auf persönliche Anfrage</p>
+              <div className="hero-actions">
+                <a className="btn btn-primary" href="#kontakt">
+                  Kontakt aufnehmen
+                </a>
+                <a className="btn btn-secondary" href={SITE.phoneHref}>
+                  Anrufen
+                </a>
+              </div>
               <p className="hero-direct">
                 <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
                 <span aria-hidden="true">·</span>
@@ -69,7 +76,7 @@ export function HomeContent() {
                 sich bitte an den Notruf 112 oder den ärztlichen Bereitschaftsdienst 116 117.
               </p>
             </div>
-            <figure className="portrait-card portrait-card--editorial">
+            <figure className="portrait-card">
               <div className="portrait-frame">
                 <img
                   src={withBasePath("/images/kerstin-portrait.jpg")}
@@ -87,27 +94,6 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="trust-band trust-band--editorial" aria-label="Haltung und Qualifikation">
-          <div className="wrap trust">
-            <article>
-              <p className="trust-title">Altenpflegerin</p>
-              <p>Staatlich anerkannt, Regierung von Unterfranken, 31.08.2022.</p>
-            </article>
-            <article>
-              <p className="trust-title">Wundexpertin ICW</p>
-              <p>PersCert TÜV, bestanden am 27.03.2025, gültig bis 26.03.2030.</p>
-            </article>
-            <article>
-              <p className="trust-title">Produktneutral</p>
-              <p>Kein Produktverkauf. Empfehlungen folgen dem Befund und der Verordnung.</p>
-            </article>
-            <article>
-              <p className="trust-title">Ärztlich abgestimmt</p>
-              <p>Versorgung nur nach Verordnung, mit Dokumentation und Rückmeldung.</p>
-            </article>
-          </div>
-        </section>
-
         <section className="section" id="fuer-wen">
           <div className="wrap">
             <div className="section-head reveal">
@@ -119,7 +105,7 @@ export function HomeContent() {
               </p>
             </div>
             <div className="audience">
-              <article className="audience-item reveal">
+              <article className="reveal">
                 <h3>Wundversorgung zu Hause</h3>
                 <p className="meta">Für Patientinnen und Patienten</p>
                 <p>
@@ -132,7 +118,7 @@ export function HomeContent() {
                   zu Hause plant.
                 </p>
               </article>
-              <article className="audience-item reveal">
+              <article className="reveal">
                 <h3>Anleitung für Angehörige</h3>
                 <p className="meta">Für Familie und Menschen, die mithelfen</p>
                 <p>
@@ -144,7 +130,7 @@ export function HomeContent() {
                   Kontakt, wenn Sie zu Hause unterstützen und Sicherheit im Alltag brauchen.
                 </p>
               </article>
-              <article className="audience-item reveal">
+              <article className="reveal">
                 <h3>Abstimmung mit der Praxis</h3>
                 <p className="meta">Für Hausarztpraxen und behandelnde Ärztinnen und Ärzte</p>
                 <p>
@@ -156,7 +142,7 @@ export function HomeContent() {
                   Kontakt zur Anfrage oder Koordination einer Hausbesuchsversorgung.
                 </p>
               </article>
-              <article className="audience-item reveal">
+              <article className="reveal">
                 <h3>Termin vereinbaren</h3>
                 <p className="meta">Im Raum Miltenberg und Umgebung</p>
                 <p>
@@ -173,31 +159,33 @@ export function HomeContent() {
         </section>
 
         <section className="section section-alt" id="ueber-mich">
-          <div className="wrap about-grid">
-            <div className="prose reveal">
+          <div className="wrap about-grid about-grid--live">
+            <div className="about-copy reveal">
               <p className="eyebrow">Über mich</p>
               <h2>Nah am Menschen. Klar in der Sache.</h2>
-              <p>
-                Ich bin Kerstin Schork, examinierte Altenpflegefachkraft und ICW-zertifizierte
-                Wundexpertin. In der Pflege habe ich gelernt, zuzuhören, ruhig zu bleiben und genau
-                hinzusehen — gerade dann, wenn eine Wunde den Alltag zu Hause verändert.
-              </p>
-              <p>
-                Die Erlaubnis zur Führung der Berufsbezeichnung Altenpflegerin hat mir die Regierung
-                von Unterfranken am 31. August 2022 erteilt. Am 27. März 2025 habe ich die
-                Zertifizierung zur Wundexpertin ICW bei PersCert TÜV bestanden. Das Zertifikat ist
-                gültig bis 26. März 2030.
-              </p>
-              <p>
-                Meine Arbeit ist produktneutral und unabhängig. Ich verkaufe keine Produkte. Ich
-                begleite Menschen im häuslichen Umfeld mit einer Versorgung, die zum Alltag, zur
-                Haut und zur ärztlichen Verordnung passt.
-              </p>
-              <p>
-                Die Wundversorgung erfolgt ausschließlich nach ärztlicher Verordnung und Therapieplan.
-                Ich dokumentiere den Verlauf klar und gebe der behandelnden Praxis Rückmeldung.
-              </p>
-              <div className="credential-list">
+              <div className="prose">
+                <p>
+                  Ich bin Kerstin Schork, examinierte Altenpflegefachkraft und ICW-zertifizierte
+                  Wundexpertin. In der Pflege habe ich gelernt, zuzuhören, ruhig zu bleiben und genau
+                  hinzusehen — gerade dann, wenn eine Wunde den Alltag zu Hause verändert.
+                </p>
+                <p>
+                  Die Erlaubnis zur Führung der Berufsbezeichnung Altenpflegerin hat mir die Regierung
+                  von Unterfranken am 31. August 2022 erteilt. Am 27. März 2025 habe ich die
+                  Zertifizierung zur Wundexpertin ICW bei PersCert TÜV bestanden. Das Zertifikat ist
+                  gültig bis 26. März 2030.
+                </p>
+                <p>
+                  Meine Arbeit ist produktneutral und unabhängig. Ich verkaufe keine Produkte. Ich
+                  begleite Menschen im häuslichen Umfeld mit einer Versorgung, die zum Alltag, zur
+                  Haut und zur ärztlichen Verordnung passt.
+                </p>
+                <p>
+                  Die Wundversorgung erfolgt ausschließlich nach ärztlicher Verordnung und Therapieplan.
+                  Ich dokumentiere den Verlauf klar und gebe der behandelnden Praxis Rückmeldung.
+                </p>
+              </div>
+              <div className="credential-list credential-list--paired">
                 <div className="credential">
                   <span>Berufsbezeichnung</span>
                   Altenpflegerin, verliehen in Deutschland durch die Regierung von Unterfranken.
@@ -208,43 +196,23 @@ export function HomeContent() {
                 </div>
               </div>
             </div>
-            <div className="photo-pair photo-pair--editorial reveal">
-              <div className="qualification-panel" aria-label="Qualifikationen und Schwerpunkte">
-                <h3 className="qualification-heading">Auf einen Blick</h3>
-                <ul className="qualification-list">
-                  <li>
-                    <strong>Altenpflegerin</strong> – staatlich anerkannt (Regierung von Unterfranken,
-                    seit August 2022)
-                  </li>
-                  <li>
-                    <strong>Wundexpertin ICW</strong> – PersCert TÜV (gültig bis März 2030)
-                  </li>
-                  <li>
-                    <strong>Mobile Versorgung</strong> – Hausbesuche im Raum {SITE.region}
-                  </li>
-                  <li>
-                    <strong>Arzt &amp; Angehörige</strong> – Abstimmung mit der behandelnden Praxis,
-                    verständliche Anleitung zu Hause
-                  </li>
-                  <li>
-                    <strong>Produktneutral</strong> – kein Verkauf von Wundmaterial
-                  </li>
-                </ul>
+            <div className="about-accent reveal">
+              <div className="photo-duo">
+                <figure>
+                  <img
+                    src={withBasePath("/images/linen-still-life.jpg")}
+                    alt="Leinen, eine ruhige Schale und Salbeiblätter im Tageslicht"
+                  />
+                  <figcaption>Ruhig, sorgfältig, ohne Eile.</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src={withBasePath("/images/old-town-lane.jpg")}
+                    alt="Stille Gasse mit Sandstein und Pflanzen in einer fränkischen Altstadt"
+                  />
+                  <figcaption>Zu Hause, im vertrauten Umfeld.</figcaption>
+                </figure>
               </div>
-              <figure>
-                <img
-                  src={withBasePath("/images/linen-still-life.jpg")}
-                  alt="Leinen, eine ruhige Schale und Salbeiblätter im Tageslicht"
-                />
-                <figcaption>Ruhig, sorgfältig, ohne Eile.</figcaption>
-              </figure>
-              <figure>
-                <img
-                  src={withBasePath("/images/old-town-lane.jpg")}
-                  alt="Stille Gasse mit Sandstein und Pflanzen in einer fränkischen Altstadt"
-                />
-                <figcaption>Zu Hause, im vertrauten Umfeld.</figcaption>
-              </figure>
             </div>
           </div>
         </section>
@@ -258,7 +226,7 @@ export function HomeContent() {
                 Vom ersten Kontakt bis zur Rückmeldung an die Praxis bleibt der Weg überschaubar.
               </p>
             </div>
-            <ol className="journey journey--editorial">
+            <ol className="journey">
               {[
                 [
                   "Kontakt",
@@ -290,41 +258,6 @@ export function HomeContent() {
                 </li>
               ))}
             </ol>
-          </div>
-        </section>
-
-        <section className="section" id="privatleistung">
-          <div className="wrap">
-            <div className="privatleistung-panel reveal">
-              <p className="eyebrow">Privatleistung &amp; Abrechnung</p>
-              <h2>Transparent vor dem ersten Besuch – ohne Preislisten auf der Website.</h2>
-              <ul className="privatleistung-list">
-                <li>
-                  <strong>Privatleistung / Selbstzahler:</strong> Die Versorgung stelle ich als
-                  private Leistung in Rechnung – die Abrechnung erfolgt direkt mit Ihnen, nicht mit
-                  der gesetzlichen Krankenkasse.
-                </li>
-                <li>
-                  <strong>Gesetzliche Krankenversicherung:</strong> Eine direkte Abrechnung mit der
-                  gesetzlichen Krankenkasse ist nicht möglich.
-                </li>
-                <li>
-                  <strong>Private Versicherung &amp; Beihilfe:</strong> Sie können bei Ihrer
-                  Versicherung selbst nachfragen, ob Kosten übernommen werden – eine Erstattung oder
-                  ein bestimmter Betrag kann ich nicht zusagen.
-                </li>
-                <li>
-                  <strong>Kosten vor dem Start:</strong> Umfang und Konditionen besprechen wir
-                  persönlich und transparent, bevor der erste Hausbesuch stattfindet. Auf der Website
-                  stehen keine Euro-Beträge oder Preistabellen.
-                </li>
-                <li>
-                  <strong>Ärztliche Verordnung:</strong> Für die fachliche Wundversorgung ist ein
-                  Rezept bzw. eine Heilmittelverordnung Ihrer Ärztin oder Ihres Arztes erforderlich.
-                </li>
-              </ul>
-              <CtaActions className="privatleistung-actions" />
-            </div>
           </div>
         </section>
 
@@ -377,7 +310,7 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="section" id="region">
+        <section className="section region-section--live" id="region">
           <div className="wrap region-grid">
             <div className="reveal">
               <p className="eyebrow">Region</p>
@@ -427,7 +360,7 @@ export function HomeContent() {
             <div className="empty reveal">
               <p>Die ersten Erfahrungsberichte folgen in Kürze. Teilen Sie gerne Ihre Erfahrung.</p>
             </div>
-            <div className="form-surface form-card reveal">
+            <div className="card form-card reveal">
               <h3>Erfahrung mitteilen</h3>
               <TestimonialForm />
             </div>
@@ -441,7 +374,7 @@ export function HomeContent() {
               <h2>Schreiben Sie mir. Ich melde mich persönlich.</h2>
             </div>
             <div className="forms">
-              <div className="contact-card reveal">
+              <div className="card contact-card reveal">
                 <h3>{SITE.name}</h3>
                 <ul className="contact-list">
                   <li>Raum Miltenberg &amp; Amorbach</li>
@@ -463,7 +396,7 @@ export function HomeContent() {
                   </li>
                 </ul>
               </div>
-              <div className="card reveal">
+              <div className="card contact-form-card reveal">
                 <h3>Kontaktanfrage</h3>
                 <ContactForm />
               </div>

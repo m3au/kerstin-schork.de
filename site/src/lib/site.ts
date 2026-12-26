@@ -9,5 +9,8 @@ export const SITE = {
   email: "kontakt@kerstin-schork.de",
   domain: "kerstin-schork.de",
   linkedIn: "https://www.linkedin.com/in/kerstin-schork-44b336299",
-  url: "https://kerstin-schork.de/v2",
 } as const;
+
+export function sitePublicUrl(): string {
+  return "https://kerstin-schork.de/";
+}

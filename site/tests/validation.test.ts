@@ -31,6 +31,17 @@ describe("validateContactFields", () => {
     expect(errors.privacy).toBeTruthy();
   });
 
+  it("accepts Bruno-style short valid message (5 chars)", () => {
+    const errors = validateContactFields({
+      name: "bruno palma",
+      contact: "brunopalma@gmail.com",
+      preferredContact: "",
+      message: "asddd",
+      privacy: true,
+    });
+    expect(Object.keys(errors)).toHaveLength(0);
+  });
+
   it("accepts valid minimal submission", () => {
     const errors = validateContactFields({
       name: "Maria Müller",
