@@ -1,0 +1,25 @@
+name: Live health monitor
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check key pages and HTTPS
+        run: |
+          set -euo pipefail
+          BASE="https://kerstin-schork.de"
+          for path in "/" "/impressum/" "/datenschutz/" "/barrierefreiheit/"; do
+            code=$(curl -sS -o /tmp/page.html -w "%{http_code}" "${BASE}${path}")
+            echo "${path} -> ${code}"
+            test "$code" = "200"
+            grep -q "Kontaktanfrage\|Impressum\|Datenschutz\|Barrierefreiheit" /tmp/page.html
+          done
+          curl -sSI "$BASE" | grep -qi "HTTP/.* 200"
+          echo "Contact form marker on homepage:"
+          curl -sS "${BASE}/" | grep -q 'name="contact"'
+          echo "All health checks passed."
