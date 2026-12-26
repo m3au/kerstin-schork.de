@@ -57,7 +57,7 @@ export function pageMetadata(
       card: "summary_large_image",
       title: ogTitle,
       description: options?.description ?? DEFAULT_DESCRIPTION,
-      images: [withBasePath("/og.jpg")],
+      images: [{ url: withBasePath("/og.jpg"), alt: SHARED_OG_IMAGE.alt }],
     },
   };
 }
@@ -83,7 +83,7 @@ export function homePageMetadata(): Metadata {
       card: "summary_large_image",
       title: "Kerstin Schork · Wundberatung Miltenberg",
       description: DEFAULT_DESCRIPTION,
-      images: [withBasePath("/og.jpg")],
+      images: [{ url: withBasePath("/og.jpg"), alt: SHARED_OG_IMAGE.alt }],
     },
   };
 }

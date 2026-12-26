@@ -48,6 +48,7 @@ export function homePageJsonLd(): Record<string, unknown> {
         ],
         sameAs: [SITE.linkedIn],
         knowsLanguage: "de",
+        availableLanguage: "de",
       },
       {
         "@type": "Person",

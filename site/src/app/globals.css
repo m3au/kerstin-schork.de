@@ -338,3 +338,234 @@ html[data-reduced-motion="true"] .back-to-top.is-visible {
     color: var(--ink);
   }
 }
+
+/* Print / handout: compact A4 output, all FAQ answers, no UI controls or forms */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .skip,
+  .menu-toggle,
+  .nav,
+  .hero-actions,
+  .btn,
+  .faq-icon,
+  .back-to-top,
+  .form-card,
+  .contact-form-card,
+  form,
+  .hp {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static !important;
+    box-shadow: none !important;
+  }
+
+  .utility-inner {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .header-inner {
+    padding-top: 2mm !important;
+    padding-bottom: 2mm !important;
+  }
+
+  .hero,
+  .section {
+    padding: 2.5mm 0 !important;
+  }
+
+  h1 {
+    font-size: 20pt !important;
+    margin: 1mm 0 2mm !important;
+  }
+
+  h2 {
+    font-size: 14pt !important;
+    margin: 1mm 0 1.5mm !important;
+  }
+
+  h3 {
+    font-size: 11pt !important;
+  }
+
+  p,
+  li {
+    margin-top: 0.8mm;
+    margin-bottom: 0.8mm;
+  }
+
+  .section-head {
+    margin-bottom: 2mm !important;
+  }
+
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 42mm !important;
+    gap: 5mm !important;
+    align-items: start !important;
+  }
+
+  .portrait-card {
+    padding: 2mm !important;
+  }
+
+  .portrait-frame {
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+
+  .audience,
+  .cards {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.5mm !important;
+  }
+
+  .audience article,
+  .card,
+  .credential,
+  .empty,
+  .contact-card {
+    padding: 2.5mm 3mm !important;
+  }
+
+  .journey li {
+    padding: 1.8mm 0 !important;
+  }
+
+  .about-grid--live {
+    display: grid !important;
+    grid-template-columns: 1.25fr 0.75fr !important;
+    gap: 5mm !important;
+    align-items: start !important;
+  }
+
+  .credential-list--paired {
+    margin-top: 2mm !important;
+    gap: 2.5mm !important;
+  }
+
+  .photo-duo {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.5mm !important;
+  }
+
+  .photo-duo figcaption {
+    margin-top: 1mm !important;
+  }
+
+  .region-section--live .region-grid {
+    display: grid !important;
+    grid-template-columns: 1.4fr 0.6fr !important;
+    gap: 5mm !important;
+    align-items: center !important;
+  }
+
+  img {
+    max-height: 42mm !important;
+    object-fit: cover !important;
+  }
+
+  .photo-duo img,
+  .region-photo img {
+    max-height: 32mm !important;
+  }
+
+  .faq-item h3 {
+    margin: 0 !important;
+  }
+
+  .faq-button {
+    padding: 1.2mm 0 0.5mm !important;
+    font-size: 10.5pt !important;
+  }
+
+  .faq-panel {
+    padding: 0 0 1.2mm !important;
+  }
+
+  /* FAQ answers are collapsed with the hidden attribute on screen; always show them on paper */
+  .faq-panel,
+  .faq-panel[hidden] {
+    display: block !important;
+  }
+
+  .site-footer {
+    padding: 1.5mm 0 !important;
+    font-size: 8.5pt !important;
+  }
+
+  .site-footer .footer-grid {
+    gap: 2mm !important;
+  }
+
+  /* Contact details are already printed in the contact card above; keep only the legal links */
+  .site-footer .footer-grid > div {
+    display: none !important;
+  }
+
+  .site-footer .footer-grid {
+    display: block !important;
+  }
+
+  .site-footer nav {
+    gap: 1mm 5mm !important;
+  }
+
+  .contact-list {
+    gap: 0.5mm !important;
+  }
+
+  .contact-list a,
+  .site-footer a {
+    min-height: 0 !important;
+  }
+
+  .contact-card h3 {
+    margin-bottom: 1mm !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .faq-item,
+  .card,
+  .audience article,
+  .journey li,
+  article,
+  figure,
+  .credential,
+  .contact-card {
+    break-inside: avoid;
+  }
+
+  .reveal,
+  html.motion-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
