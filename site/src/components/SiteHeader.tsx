@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { CtaActions } from "@/components/CtaActions";
 import { MotionToggle } from "@/components/MotionToggle";
 import { SITE } from "@/lib/site";
 
 const NAV = [
   { href: "/#ueber-mich", label: "Über mich" },
   { href: "/#ablauf", label: "Ablauf" },
-  { href: "/#privatleistung", label: "Privatleistung" },
+  { href: "/#leistungen", label: "Leistungen" },
   { href: "/#fragen", label: "Fragen" },
   { href: "/#kontakt", label: "Kontakt" },
 ];
@@ -50,7 +49,7 @@ export function SiteHeader() {
             <span aria-hidden="true">·</span>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
-          <MotionToggle variant="compact" />
+          <MotionToggle variant="default" />
         </div>
       </div>
       <div className="wrap header-inner">
@@ -86,10 +85,9 @@ export function SiteHeader() {
           <a className="nav-phone" href={SITE.phoneHref} onClick={closeMenu}>
             {SITE.phoneDisplay}
           </a>
-          <div className="nav-access">
-            <MotionToggle variant="default" />
-          </div>
-          <CtaActions className="nav-cta-group" onNavigate={closeMenu} />
+          <Link className="btn btn-primary" href="/#kontakt" onClick={closeMenu}>
+            Kontakt aufnehmen
+          </Link>
         </nav>
       </div>
     </header>

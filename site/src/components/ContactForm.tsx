@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { buildMailto, USE_MAILTO_CONTACT } from "@/lib/mailto";
+import { SITE } from "@/lib/site";
 import {
   trimField,
   trimMessage,
@@ -11,13 +12,9 @@ import {
   type ContactFieldErrors,
 } from "@/lib/validation";
 
-const FIELD_ORDER: ContactField[] = [
-  "name",
-  "contact",
-  "preferredContact",
-  "message",
-  "privacy",
-];
+const FIELD_ORDER: ContactField[] = ["name", "contact", "message", "privacy"];
+
+const FALLBACK_HINT = `Alternativ: ${SITE.phoneDisplay} oder ${SITE.email}.`;
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
@@ -56,8 +53,7 @@ export function ContactForm() {
     const website = trimField(data.get("website"), 80);
     const name = trimField(data.get("name"), 80);
     const contact = trimField(data.get("contact"), 120);
-    const preferredContact = trimField(data.get("preferredContact"), 20);
-    const message = trimMessage(data.get("message"), 2000);
+    const message = trimMessage(data.get("message"), 4000);
     const privacy = data.get("privacy") === "on";
 
     if (website !== "") {
@@ -70,7 +66,7 @@ export function ContactForm() {
     const fieldErrors = validateContactFields({
       name,
       contact,
-      preferredContact,
+      preferredContact: "",
       message,
       privacy,
     });
@@ -88,16 +84,10 @@ export function ContactForm() {
     }
 
     if (USE_MAILTO_CONTACT) {
-      const lines = [
-        `Name: ${name}`,
-        `Kontakt: ${contact}`,
-        preferredContact ? `Bevorzugter Kontaktweg: ${preferredContact}` : null,
-        "",
-        message,
-      ].filter(Boolean);
+      const lines = [`Name: ${name}`, `Kontakt: ${contact}`, "", message];
       window.location.href = buildMailto("Kontaktanfrage über kerstin-schork.de", lines.join("\n"));
       setStatus(
-        "Ihr E-Mail-Programm öffnet sich mit der Anfrage. Bitte senden Sie die Nachricht dort ab. Alternativ erreichen Sie mich telefonisch.",
+        `Ihr E-Mail-Programm öffnet sich mit der Anfrage. Bitte senden Sie die Nachricht dort ab. ${FALLBACK_HINT}`,
       );
       setPending(false);
       return;
@@ -107,19 +97,14 @@ export function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name,
-          contact,
-          preferredContact,
-          message,
-          privacy,
-          website,
-        }),
+        body: JSON.stringify({ name, contact, message, privacy, website }),
       });
       const payload = (await response.json()) as { message?: string };
       if (!response.ok) {
         setSubmitFailed(true);
-        setStatus(payload.message ?? "Die Anfrage konnte nicht gesendet werden.");
+        setStatus(
+          `${payload.message ?? "Die Anfrage konnte nicht gesendet werden."} ${FALLBACK_HINT}`,
+        );
         return;
       }
       form.reset();
@@ -127,7 +112,7 @@ export function ContactForm() {
     } catch {
       setSubmitFailed(true);
       setStatus(
-        "Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut oder rufen Sie an.",
+        `Die Anfrage konnte gerade nicht gesendet werden — das liegt nicht an Ihren Eingaben. Bitte versuchen Sie es später erneut. ${FALLBACK_HINT}`,
       );
     } finally {
       setPending(false);
@@ -135,13 +120,12 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-describedby={status ? `${formId}-status` : undefined}>
-      <p className="form-health-notice" role="note">
-        <strong>Bitte keine Gesundheitsdaten hier senden.</strong> Schicken Sie keine Diagnosen,
-        Arztbriefe, Rezepte oder Fotos von Wunden über dieses Formular. Dafür melde ich mich
-        persönlich bei Ihnen.
-      </p>
-
+    <form
+      className="contact-form"
+      onSubmit={onSubmit}
+      noValidate
+      aria-describedby={status ? `${formId}-status` : undefined}
+    >
       <label className="hp">
         Website
         <input name="website" tabIndex={-1} autoComplete="off" />
@@ -166,12 +150,12 @@ export function ContactForm() {
       </label>
 
       <label>
-        Telefon oder E-Mail
+        E-Mail oder Telefon
         <input
           name="contact"
           required
           maxLength={120}
-          autoComplete="tel email"
+          autoComplete="email"
           aria-invalid={errors.contact ? true : undefined}
           aria-describedby={errors.contact ? `${formId}-contact-error` : undefined}
           onInput={() => clearFieldError("contact")}
@@ -184,39 +168,19 @@ export function ContactForm() {
       </label>
 
       <label>
-        Bevorzugter Kontaktweg (optional)
-        <select
-          name="preferredContact"
-          defaultValue=""
-          aria-invalid={errors.preferredContact ? true : undefined}
-          aria-describedby={
-            errors.preferredContact ? `${formId}-preferred-error` : undefined
-          }
-          onChange={() => clearFieldError("preferredContact")}
-        >
-          <option value="">Keine Angabe</option>
-          <option value="Telefon">Telefon</option>
-          <option value="E-Mail">E-Mail</option>
-        </select>
-        {errors.preferredContact ? (
-          <span id={`${formId}-preferred-error`} className="field-error" role="alert">
-            {errors.preferredContact}
-          </span>
-        ) : null}
-      </label>
-
-      <label>
-        Kurze Nachricht
+        Anliegen
         <textarea
           name="message"
           required
-          maxLength={2000}
+          maxLength={4000}
           rows={4}
-          placeholder="z. B. Wunschtermin, Ort, Rückrufzeiten – ohne medizinische Details"
           aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? `${formId}-message-error` : undefined}
+          aria-describedby={`${formId}-message-hint${errors.message ? ` ${formId}-message-error` : ""}`}
           onInput={() => clearFieldError("message")}
         />
+        <span id={`${formId}-message-hint`} className="form-hint">
+          Kurz reicht: mindestens 5 Zeichen, ohne medizinische Details oder Fotos.
+        </span>
         {errors.message ? (
           <span id={`${formId}-message-error`} className="field-error" role="alert">
             {errors.message}
@@ -224,7 +188,30 @@ export function ContactForm() {
         ) : null}
       </label>
 
-      <SetupSubmitRow formId={formId} errors={errors} clearFieldError={clearFieldError} pending={pending} />
+      <div className="form-submit-row">
+        <label className={`check${errors.privacy ? " check-invalid" : ""}`}>
+          <input
+            name="privacy"
+            type="checkbox"
+            required
+            aria-invalid={errors.privacy ? true : undefined}
+            aria-describedby={errors.privacy ? `${formId}-privacy-error` : undefined}
+            onChange={() => clearFieldError("privacy")}
+          />
+          <span>
+            Ich habe die Hinweise in der <Link href="/datenschutz/">Datenschutzerklärung</Link>{" "}
+            gelesen. Meine Angaben werden nur zur Bearbeitung dieser Anfrage verwendet.
+          </span>
+        </label>
+        {errors.privacy ? (
+          <span id={`${formId}-privacy-error`} className="field-error field-error-block" role="alert">
+            {errors.privacy}
+          </span>
+        ) : null}
+        <button className="btn btn-primary form-submit-btn" type="submit" disabled={pending}>
+          {pending ? "Wird vorbereitet …" : "Anfrage senden"}
+        </button>
+      </div>
 
       <p
         ref={statusRef}
@@ -236,44 +223,5 @@ export function ContactForm() {
         {status}
       </p>
     </form>
-  );
-}
-
-function SetupSubmitRow({
-  formId,
-  errors,
-  clearFieldError,
-  pending,
-}: {
-  formId: string;
-  errors: ContactFieldErrors;
-  clearFieldError: (field: ContactField) => void;
-  pending: boolean;
-}) {
-  return (
-    <div className="form-submit-row">
-      <label className={`check${errors.privacy ? " check-invalid" : ""}`}>
-        <input
-          name="privacy"
-          type="checkbox"
-          required
-          aria-invalid={errors.privacy ? true : undefined}
-          aria-describedby={errors.privacy ? `${formId}-privacy-error` : undefined}
-          onChange={() => clearFieldError("privacy")}
-        />
-        <span>
-          Ich habe die Hinweise in der <Link href="/datenschutz/">Datenschutzerklärung</Link>{" "}
-          gelesen. Meine Angaben werden nur zur Bearbeitung dieser Anfrage verwendet.
-        </span>
-      </label>
-      {errors.privacy ? (
-        <span id={`${formId}-privacy-error`} className="field-error field-error-block" role="alert">
-          {errors.privacy}
-        </span>
-      ) : null}
-      <button className="btn btn-primary form-submit-btn" type="submit" disabled={pending}>
-        {pending ? "Wird vorbereitet …" : "Anfrage senden"}
-      </button>
-    </div>
   );
 }

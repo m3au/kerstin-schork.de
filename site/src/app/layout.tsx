@@ -4,13 +4,9 @@ import { withBasePath } from "@/lib/paths";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kerstin-schork.de/v2"),
-  robots: {
-    index: false,
-    follow: false,
-  },
+  metadataBase: new URL("https://kerstin-schork.de"),
   title: {
-    default: "Kerstin Schork · Mobile Wundversorgung",
+    default: "Kerstin Schork · Mobile Wundversorgung in Miltenberg & Amorbach",
     template: "%s · Kerstin Schork",
   },
   description:
@@ -20,7 +16,7 @@ export const metadata: Metadata = {
     title: "Kerstin Schork · Mobile Wundversorgung",
     description:
       "Private mobile Wundversorgung zu Hause im Raum Miltenberg und Amorbach.",
-    url: "https://kerstin-schork.de/v2/",
+    url: "https://kerstin-schork.de/",
     locale: "de_DE",
     images: [
       {
@@ -66,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: reducedMotionBoot }} />
       </head>
-      <body className="site-body">
+      <body>
         <a className="skip" href="#main-content">
           Zum Inhalt springen
         </a>

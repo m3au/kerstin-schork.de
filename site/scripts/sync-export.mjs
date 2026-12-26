@@ -1,10 +1,9 @@
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
+import { cp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const siteDir = path.resolve(import.meta.dirname, "..");
 const outDir = path.join(siteDir, "out");
 const repoRoot = path.resolve(siteDir, "..");
-const previewRoot = path.join(repoRoot, "v2");
 
 async function exists(p) {
   try {
@@ -15,48 +14,46 @@ async function exists(p) {
   }
 }
 
-async function resolveExportRoot() {
-  const nested = path.join(outDir, "v2");
-  if (await exists(path.join(nested, "index.html"))) return nested;
-  if (await exists(path.join(outDir, "index.html"))) return outDir;
-  throw new Error("Could not find index.html in site/out export.");
-}
-
-async function copyExportToV2(sourceDir) {
-  await rm(previewRoot, { recursive: true, force: true });
-  await mkdir(previewRoot, { recursive: true });
-  for (const entry of await readdir(sourceDir, { withFileTypes: true })) {
-    await cp(path.join(sourceDir, entry.name), path.join(previewRoot, entry.name), {
-      recursive: true,
-    });
+async function syncProductionExport() {
+  if (!(await exists(path.join(outDir, "index.html")))) {
+    console.error("Run npm run build in site/ first.");
+    process.exit(1);
   }
-}
 
-async function patchRootRobots() {
-  const robotsPath = path.join(repoRoot, "robots.txt");
-  let content;
-  try {
-    content = await readFile(robotsPath, "utf8");
-  } catch {
-    content = "User-agent: *\nAllow: /\n\nSitemap: https://kerstin-schork.de/sitemap.xml\n";
+  const cname = (await exists(path.join(repoRoot, "CNAME")))
+    ? await readFile(path.join(repoRoot, "CNAME"), "utf8")
+    : null;
+  const robots = (await exists(path.join(repoRoot, "robots.txt")))
+    ? await readFile(path.join(repoRoot, "robots.txt"), "utf8")
+    : null;
+
+  for (const entry of await readdir(outDir, { withFileTypes: true })) {
+    if (entry.name === "robots.txt" || entry.name === "sitemap.xml") continue;
+    const src = path.join(outDir, entry.name);
+    const dest = path.join(repoRoot, entry.name);
+    if (entry.isDirectory()) {
+      await rm(dest, { recursive: true, force: true });
+      await cp(src, dest, { recursive: true });
+    } else {
+      await cp(src, dest);
+    }
   }
-  if (content.includes("Disallow: /v2/")) return;
-  const lines = content.trimEnd().split("\n");
-  const sitemapIdx = lines.findIndex((l) => l.startsWith("Sitemap:"));
-  if (sitemapIdx >= 0) lines.splice(sitemapIdx, 0, "Disallow: /v2/");
-  else lines.push("Disallow: /v2/");
-  await writeFile(robotsPath, `${lines.join("\n")}\n`, "utf8");
+
+  if (cname) {
+    await writeFile(path.join(repoRoot, "CNAME"), cname, "utf8");
+  }
+  if (robots) {
+    const cleaned = robots
+      .split("\n")
+      .filter((line) => !line.includes("Disallow: /v2/"))
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n");
+    await writeFile(path.join(repoRoot, "robots.txt"), `${cleaned.trim()}\n`, "utf8");
+  }
+
+  await rm(path.join(repoRoot, "v2"), { recursive: true, force: true });
+
+  console.log("Synced static export to repo root (/). Removed /v2/ preview if present.");
 }
 
-if (!(await exists(outDir))) {
-  console.error("Run npm run build in site/ first.");
-  process.exit(1);
-}
-
-const exportRoot = await resolveExportRoot();
-await copyExportToV2(exportRoot);
-for (const drop of ["CNAME", "robots.txt", "sitemap.xml"]) {
-  await rm(path.join(previewRoot, drop), { force: true });
-}
-await patchRootRobots();
-console.log(`Synced preview to ${previewRoot} (production / left untouched).`);
+await syncProductionExport();
