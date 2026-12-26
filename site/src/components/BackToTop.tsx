@@ -12,13 +12,13 @@ export function BackToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) return null;
-
   return (
     <button
       type="button"
-      className="back-to-top"
+      className={`back-to-top${visible ? " is-visible" : ""}`}
       aria-label="Nach oben"
+      aria-hidden={visible ? undefined : true}
+      tabIndex={visible ? 0 : -1}
       onClick={() => {
         const reduced =
           document.documentElement.getAttribute("data-reduced-motion") === "true" ||

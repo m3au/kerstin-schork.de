@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { MotionToggle } from "@/components/MotionToggle";
 import { SITE } from "@/lib/site";
 
 const NAV = [
@@ -49,7 +48,6 @@ export function SiteHeader() {
             <span aria-hidden="true">·</span>
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
-          <MotionToggle variant="default" />
         </div>
       </div>
       <div className="wrap header-inner">

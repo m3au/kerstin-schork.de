@@ -55,12 +55,9 @@ test.describe("live site / (mobile)", () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(200);
   });
 
-  test("reduced-motion toggle updates document attribute", async ({ page }) => {
+  test("footer has no manual motion toggle", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /Bewegung reduzieren/i }).first().click();
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.getAttribute("data-reduced-motion")))
-      .toBe("true");
+    await expect(page.getByRole("button", { name: /Bewegung reduzieren/i })).toHaveCount(0);
   });
 
   test("legal pages respond", async ({ page }) => {

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MotionToggle } from "@/components/MotionToggle";
 import { SITE } from "@/lib/site";
 
 export function SiteFooter() {
@@ -27,7 +26,6 @@ export function SiteFooter() {
             LinkedIn-Profil
           </a>
         </nav>
-        <MotionToggle />
       </div>
     </footer>
   );

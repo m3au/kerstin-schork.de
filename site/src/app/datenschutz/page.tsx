@@ -58,16 +58,6 @@ export default function DatenschutzPage() {
         entfernt.
       </p>
 
-      <h2>Lokale Speicherung (Bewegung reduzieren)</h2>
-      <p>
-        Wenn Sie „Bewegung reduzieren“ wählen, speichert die Website diese Entscheidung nur lokal in
-        Ihrem Browser (localStorage, Schlüssel „kerstin-reduced-motion“). Die Angabe wird nicht an
-        mich oder an den Hosting-Anbieter übermittelt. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG
-        i. V. m. Art. 6 Abs. 1 lit. f DSGVO (Speicherung zur Gewährleistung einer von Ihnen
-        ausdrücklich gewünschten Darstellung). Sie können den Eintrag im Browser löschen oder die
-        Einstellung auf der Website wieder ändern (Menü oder Fußbereich).
-      </p>
-
       <h2>Keine Analyse-Cookies, kein Cookie-Banner</h2>
       <p>
         Diese Website setzt keine Tracking-Cookies, keine Analyse- oder Werbedienste und keine
