@@ -42,7 +42,7 @@ export function HomeContent() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
 
-        <section className="hero">
+        <section className="hero hero--editorial">
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">
@@ -69,7 +69,7 @@ export function HomeContent() {
                 sich bitte an den Notruf 112 oder den ärztlichen Bereitschaftsdienst 116 117.
               </p>
             </div>
-            <figure className="portrait-card">
+            <figure className="portrait-card portrait-card--editorial">
               <div className="portrait-frame">
                 <img
                   src={withBasePath("/images/kerstin-portrait.jpg")}
@@ -87,7 +87,7 @@ export function HomeContent() {
           </div>
         </section>
 
-        <section className="trust-band" aria-label="Haltung und Qualifikation">
+        <section className="trust-band trust-band--editorial" aria-label="Haltung und Qualifikation">
           <div className="wrap trust">
             <article>
               <p className="trust-title">Altenpflegerin</p>
@@ -119,7 +119,7 @@ export function HomeContent() {
               </p>
             </div>
             <div className="audience">
-              <article className="reveal">
+              <article className="audience-item reveal">
                 <h3>Wundversorgung zu Hause</h3>
                 <p className="meta">Für Patientinnen und Patienten</p>
                 <p>
@@ -132,7 +132,7 @@ export function HomeContent() {
                   zu Hause plant.
                 </p>
               </article>
-              <article className="reveal">
+              <article className="audience-item reveal">
                 <h3>Anleitung für Angehörige</h3>
                 <p className="meta">Für Familie und Menschen, die mithelfen</p>
                 <p>
@@ -144,7 +144,7 @@ export function HomeContent() {
                   Kontakt, wenn Sie zu Hause unterstützen und Sicherheit im Alltag brauchen.
                 </p>
               </article>
-              <article className="reveal">
+              <article className="audience-item reveal">
                 <h3>Abstimmung mit der Praxis</h3>
                 <p className="meta">Für Hausarztpraxen und behandelnde Ärztinnen und Ärzte</p>
                 <p>
@@ -156,7 +156,7 @@ export function HomeContent() {
                   Kontakt zur Anfrage oder Koordination einer Hausbesuchsversorgung.
                 </p>
               </article>
-              <article className="reveal">
+              <article className="audience-item reveal">
                 <h3>Termin vereinbaren</h3>
                 <p className="meta">Im Raum Miltenberg und Umgebung</p>
                 <p>
@@ -208,7 +208,7 @@ export function HomeContent() {
                 </div>
               </div>
             </div>
-            <div className="photo-pair reveal">
+            <div className="photo-pair photo-pair--editorial reveal">
               <div className="qualification-panel" aria-label="Qualifikationen und Schwerpunkte">
                 <h3 className="qualification-heading">Auf einen Blick</h3>
                 <ul className="qualification-list">
@@ -258,7 +258,7 @@ export function HomeContent() {
                 Vom ersten Kontakt bis zur Rückmeldung an die Praxis bleibt der Weg überschaubar.
               </p>
             </div>
-            <ol className="journey">
+            <ol className="journey journey--editorial">
               {[
                 [
                   "Kontakt",
@@ -295,7 +295,7 @@ export function HomeContent() {
 
         <section className="section" id="privatleistung">
           <div className="wrap">
-            <div className="card privatleistung-card reveal">
+            <div className="privatleistung-panel reveal">
               <p className="eyebrow">Privatleistung &amp; Abrechnung</p>
               <h2>Transparent vor dem ersten Besuch – ohne Preislisten auf der Website.</h2>
               <ul className="privatleistung-list">
@@ -427,7 +427,7 @@ export function HomeContent() {
             <div className="empty reveal">
               <p>Die ersten Erfahrungsberichte folgen in Kürze. Teilen Sie gerne Ihre Erfahrung.</p>
             </div>
-            <div className="card form-card reveal">
+            <div className="form-surface form-card reveal">
               <h3>Erfahrung mitteilen</h3>
               <TestimonialForm />
             </div>
@@ -441,7 +441,7 @@ export function HomeContent() {
               <h2>Schreiben Sie mir. Ich melde mich persönlich.</h2>
             </div>
             <div className="forms">
-              <div className="card contact-card reveal">
+              <div className="contact-card reveal">
                 <h3>{SITE.name}</h3>
                 <ul className="contact-list">
                   <li>Raum Miltenberg &amp; Amorbach</li>
