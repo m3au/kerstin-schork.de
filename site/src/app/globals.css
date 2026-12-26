@@ -16,14 +16,14 @@
   gap: var(--space-4);
 }
 
-.contact-form label {
+.contact-form label:not(.check) {
   display: grid;
   gap: var(--space-2);
 }
 
-.contact-form input,
+.contact-form input:not([type="checkbox"]),
 .contact-form textarea,
-.testimonial-form input,
+.testimonial-form input:not([type="checkbox"]),
 .testimonial-form textarea {
   width: 100%;
   min-height: var(--space-11);
@@ -38,6 +38,32 @@
     box-shadow 0.15s ease;
 }
 
+.contact-form label.check,
+.testimonial-form label.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.contact-form label.check input[type="checkbox"],
+.testimonial-form label.check input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  min-width: 1.25rem;
+  min-height: 0;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  flex: 0 0 1.25rem;
+  accent-color: var(--bamboo-deep);
+  cursor: pointer;
+}
+
+.contact-form label.check > span,
+.testimonial-form label.check > span {
+  flex: 1;
+}
+
 .contact-form textarea,
 .testimonial-form textarea {
   min-height: 8rem;
@@ -49,7 +75,6 @@
 .testimonial-form input:focus-visible,
 .testimonial-form textarea:focus-visible,
 .btn:focus-visible,
-.motion-toggle:focus-visible,
 .back-to-top:focus-visible {
   outline: 2px solid var(--bamboo-deep);
   outline-offset: 3px;
@@ -137,6 +162,10 @@
 
 /* Back to top */
 
+.site-footer .footer-grid {
+  grid-template-columns: 1.3fr 1fr;
+}
+
 .back-to-top {
   position: fixed;
   right: var(--space-4);
@@ -144,14 +173,30 @@
   z-index: 50;
   min-height: var(--space-11);
   padding: 0 var(--space-4);
-  border: 1px solid var(--line-hairline);
+  border: 1px solid color-mix(in srgb, var(--bamboo-deep) 35%, transparent);
   border-radius: 999px;
   background: var(--bamboo);
   color: var(--linen);
   font-weight: 600;
   font-size: var(--text-sm);
   cursor: pointer;
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 12%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease,
+    background 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .back-to-top:focus-visible {
@@ -173,11 +218,21 @@
 
 html[data-reduced-motion="true"] .back-to-top {
   transition: none;
+  transform: none;
+}
+
+html[data-reduced-motion="true"] .back-to-top.is-visible {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .back-to-top {
     transition: none;
+    transform: none;
+  }
+
+  .back-to-top.is-visible {
+    transform: none;
   }
 }
 

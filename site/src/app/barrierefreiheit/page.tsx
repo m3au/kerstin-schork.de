@@ -17,11 +17,9 @@ export default function BarrierefreiheitPage() {
         <li>Deutsche Sprachauszeichnung, eine Hauptüberschrift je Seite und eine klare Überschriftenfolge.</li>
         <li>Bereiche für Kopf, Navigation, Inhalt und Fuß sowie ein Sprunglink „Zum Inhalt springen“.</li>
         <li>Bedienung mit der Tastatur, sichtbare Fokuszustände und ausreichend große Schaltflächen.</li>
-        <li>Textalternativen für inhaltliche Bilder und zurückhaltende Bewegung.</li>
         <li>
-          Die Einstellung „Bewegung reduzieren“ im Menü (mobil), in der Kopfleiste (ab mittleren
-          Bildschirmen) und im Fuß. Die Wahl wird nur lokal im Browser gespeichert; das System
-          berücksichtigt auch „Bewegung reduzieren“ des Betriebssystems.
+          Textalternativen für inhaltliche Bilder und zurückhaltende Bewegung; bei „Bewegung
+          reduzieren“ im Betriebssystem weniger Scroll- und Einblend-Animationen.
         </li>
         <li>Inhalte, die auch bei Vergrößerung und auf schmalen Bildschirmen lesbar bleiben sollen.</li>
         <li>Formulare mit verständlichen Fehlermeldungen je Feld.</li>

@@ -44,11 +44,6 @@ export const metadata: Metadata = {
 const reducedMotionBoot = `
 (function () {
   try {
-    var stored = localStorage.getItem("kerstin-reduced-motion");
-    if (stored === "true" || stored === "false") {
-      document.documentElement.setAttribute("data-reduced-motion", stored);
-      return;
-    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.setAttribute("data-reduced-motion", "true");
     }

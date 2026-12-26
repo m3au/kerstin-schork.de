@@ -3,10 +3,10 @@
 import { useEffect } from "react";
 
 function prefersReducedMotion(): boolean {
-  const stored = document.documentElement.getAttribute("data-reduced-motion");
-  if (stored === "true") return true;
-  if (stored === "false") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return (
+    document.documentElement.getAttribute("data-reduced-motion") === "true" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 }
 
 export function Reveal() {
@@ -44,16 +44,10 @@ export function Reveal() {
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     media.addEventListener("change", disableMotion);
-    const mutation = new MutationObserver(disableMotion);
-    mutation.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-reduced-motion"],
-    });
 
     return () => {
       window.clearTimeout(fallback);
       observer.disconnect();
-      mutation.disconnect();
       media.removeEventListener("change", disableMotion);
     };
   }, []);
