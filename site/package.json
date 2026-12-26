@@ -3,10 +3,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run",
+    "test": "vitest run --exclude tests/seo-export.test.ts",
+    "test:export": "vitest run tests/seo-export.test.ts",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "check:links": "node scripts/check-links.mjs",

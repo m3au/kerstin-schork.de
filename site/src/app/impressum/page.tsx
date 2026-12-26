@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
+import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Impressum" };
+export const metadata = pageMetadata("/impressum/", "Impressum");
 
 export default function ImpressumPage() {
   return (

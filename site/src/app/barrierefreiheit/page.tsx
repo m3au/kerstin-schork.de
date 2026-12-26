@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { LegalShell } from "@/components/LegalShell";
+import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Barrierefreiheit" };
+export const metadata = pageMetadata("/barrierefreiheit/", "Barrierefreiheit");
 
 export default function BarrierefreiheitPage() {
   return (

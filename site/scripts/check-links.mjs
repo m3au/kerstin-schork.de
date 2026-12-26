@@ -37,7 +37,7 @@ function isSkippable(href) {
 }
 
 function hasFileExtension(href) {
-  return /\.[a-z0-9]{2,5}$/i.test(href.replace(/\/$/, ""));
+  return /\.[a-z0-9]{2,24}$/i.test(href.replace(/\/$/, ""));
 }
 
 function localPathForHref(href) {

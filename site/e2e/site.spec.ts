@@ -6,7 +6,9 @@ test.describe("live site / (mobile)", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: /Kerstin Schork/i }),
     ).toBeVisible();
-    await expect(page.getByRole("heading", { level: 2, name: /Zu Hause im Raum Miltenberg/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 2, name: /Landkreis Miltenberg/i }),
+    ).toBeVisible();
     await expect(page.getByText("Miltenberg").first()).toBeVisible();
   });
 
@@ -58,6 +60,44 @@ test.describe("live site / (mobile)", () => {
   test("footer has no manual motion toggle", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("button", { name: /Bewegung reduzieren/i })).toHaveCount(0);
+  });
+
+  test("SEO: canonical, lang, JSON-LD and manifest", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('html[lang="de"]')).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://kerstin-schork.de/",
+    );
+    await expect(page.locator('link[rel="manifest"]')).toHaveAttribute(
+      "href",
+      "/manifest.webmanifest",
+    );
+  });
+
+  test("Impressum has its own canonical and og:url", async ({ page }) => {
+    await page.goto("/impressum/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://kerstin-schork.de/impressum/",
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      "https://kerstin-schork.de/impressum/",
+    );
+  });
+
+  test("robots.txt and sitemap.xml are served", async ({ request }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBeTruthy();
+    const robotsBody = await robots.text();
+    expect(robotsBody).toContain("Sitemap: https://kerstin-schork.de/sitemap.xml");
+
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    const xml = await sitemap.text();
+    expect(xml).toContain("<loc>https://kerstin-schork.de/</loc>");
+    expect(xml).toContain("/impressum/");
   });
 
   test("legal pages respond", async ({ page }) => {

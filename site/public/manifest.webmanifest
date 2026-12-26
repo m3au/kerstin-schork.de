@@ -1,0 +1,19 @@
+{
+  "name": "Kerstin Schork · Wundberatung Miltenberg",
+  "short_name": "Kerstin Schork",
+  "description": "Mobile private Wundberatung und Wundversorgung im Landkreis Miltenberg.",
+  "lang": "de-DE",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#3c5935",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
