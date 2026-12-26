@@ -2,7 +2,10 @@ import { LegalShell } from "@/components/LegalShell";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata = pageMetadata("/datenschutz/", "Datenschutz");
+export const metadata = pageMetadata("/datenschutz/", "Datenschutz", {
+  description:
+    "Datenschutzerklärung von Kerstin Schork: Wie personenbezogene Daten auf kerstin-schork.de verarbeitet werden, Ihre Rechte und Kontakt in Datenschutzfragen.",
+});
 
 export default function DatenschutzPage() {
   return (

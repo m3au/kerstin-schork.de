@@ -2,7 +2,10 @@ import { LegalShell } from "@/components/LegalShell";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata = pageMetadata("/impressum/", "Impressum");
+export const metadata = pageMetadata("/impressum/", "Impressum", {
+  description:
+    "Impressum von Kerstin Schork, ICW-Wundexpertin in Miltenberg: Anbieterin, Kontakt, Berufsbezeichnung und berufsrechtliche Angaben zur Wundversorgung.",
+});
 
 export default function ImpressumPage() {
   return (

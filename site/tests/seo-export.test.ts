@@ -101,5 +101,21 @@ describe.skipIf(!existsSync(path.join(outDir, "index.html")))(
         expect(html).not.toContain(`property="og:url" content="${PUBLIC_ORIGIN}/"`);
       }
     });
+
+    it("each public page has its own meta description, mirrored in og/twitter", async () => {
+      const pages = ["index.html", "impressum/index.html", "datenschutz/index.html", "barrierefreiheit/index.html"];
+      const seen = new Map<string, string>();
+      for (const page of pages) {
+        const html = await readFile(path.join(outDir, page), "utf8");
+        const pick = (re: RegExp) => html.match(re)?.[1] ?? "";
+        const description = pick(/<meta name="description" content="([^"]*)"/);
+        expect(description.length, `${page} description`).toBeGreaterThanOrEqual(50);
+        if (page !== "index.html") expect(description.length, `${page} description`).toBeLessThanOrEqual(160);
+        expect(pick(/<meta property="og:description" content="([^"]*)"/), `${page} og:description`).toBe(description);
+        expect(pick(/<meta name="twitter:description" content="([^"]*)"/), `${page} twitter:description`).toBe(description);
+        expect(seen.has(description), `${page} shares its description with ${seen.get(description)}`).toBe(false);
+        seen.set(description, page);
+      }
+    });
   },
 );

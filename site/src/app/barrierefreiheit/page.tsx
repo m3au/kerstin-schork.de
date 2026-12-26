@@ -2,7 +2,10 @@ import { LegalShell } from "@/components/LegalShell";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
-export const metadata = pageMetadata("/barrierefreiheit/", "Barrierefreiheit");
+export const metadata = pageMetadata("/barrierefreiheit/", "Barrierefreiheit", {
+  description:
+    "Erklärung zur Barrierefreiheit von kerstin-schork.de: Stand der Barrierefreiheit, bekannte Grenzen und Kontaktmöglichkeit für Feedback und Hinweise.",
+});
 
 export default function BarrierefreiheitPage() {
   return (

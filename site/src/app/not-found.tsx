@@ -5,6 +5,8 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Seite nicht gefunden",
+  description:
+    "Diese Seite gibt es nicht oder sie wurde verschoben. Über die Startseite von Kerstin Schork finden Sie alle Informationen zur mobilen Wundversorgung.",
   robots: { index: false, follow: true },
 };
 
