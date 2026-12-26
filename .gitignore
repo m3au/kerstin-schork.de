@@ -1,0 +1,7 @@
+site/node_modules/
+site/.next/
+site/out/
+site/playwright-report/
+site/test-results/
+node_modules/
+.DS_Store

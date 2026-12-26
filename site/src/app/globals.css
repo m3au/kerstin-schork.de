@@ -1,0 +1,258 @@
+@import "./base.css";
+
+/* UX improvements: compact motion control, form errors, back-to-top, CTA icons */
+
+.btn .btn-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.field-error {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--error);
+  font-size: var(--text-sm);
+}
+
+.field-error-block {
+  margin: 0 0 var(--space-3);
+}
+
+label.check-invalid {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+.form-status-error {
+  color: var(--error);
+}
+
+.utility-inner {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: var(--space-11);
+  padding: var(--space-1) 0;
+}
+
+.utility .motion-toggle-compact {
+  display: none;
+  border-color: color-mix(in srgb, var(--linen) 70%, transparent);
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  min-width: auto;
+}
+
+.motion-toggle-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.motion-toggle-compact-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nav-access {
+  display: flex;
+  width: 100%;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--line-soft);
+}
+
+.nav-access .motion-toggle {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (min-width: 52rem) {
+  .utility .motion-toggle-compact {
+    display: inline-flex;
+  }
+
+  .nav-access {
+    display: none;
+  }
+}
+
+.back-to-top {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  min-height: var(--space-11);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--bamboo-deep);
+  border-radius: 2px;
+  background: var(--linen);
+  color: var(--bamboo-deep);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 30rem) {
+  .back-to-top {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    padding: 0 var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+html[data-reduced-motion="true"] .back-to-top {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transition: none;
+  }
+}
+
+.hero-provider {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--bamboo-deep);
+}
+
+.hero-summary {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-md);
+  color: var(--ink-soft);
+}
+
+.audience-when {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.audience-when a {
+  font-weight: 600;
+}
+
+.qualification-panel {
+  padding: var(--space-5);
+  border: 1px solid var(--line-soft);
+  background: var(--wash);
+}
+
+.qualification-heading {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.qualification-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.privatleistung-card {
+  padding: var(--space-6);
+  border: 2px solid var(--bamboo-mid);
+  background: var(--linen);
+}
+
+.privatleistung-list {
+  margin: var(--space-4) 0 var(--space-5);
+  padding-left: 1.1rem;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.privatleistung-actions {
+  flex-wrap: wrap;
+}
+
+.form-health-notice {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border-left: 4px solid var(--bamboo-deep);
+  background: var(--wash);
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.form-submit-row {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.form-submit-btn {
+  justify-self: start;
+}
+
+.nav-phone {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-12);
+  font-weight: 600;
+  font-size: var(--text-md);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.nav-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  width: 100%;
+  padding-top: var(--space-2);
+}
+
+@media (min-width: 52rem) {
+  .nav-phone {
+    display: none;
+  }
+
+  .nav-cta-group {
+    width: auto;
+    padding-top: 0;
+  }
+
+  .header-inner .nav-cta-group .btn-secondary {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 51.99rem) {
+  body {
+    font-size: max(1.0625rem, var(--text-md));
+  }
+
+  .legal-copy,
+  .form-card label,
+  .contact-card {
+    font-size: max(1.0625rem, var(--text-md));
+  }
+
+  .note,
+  .private-note,
+  .field-error,
+  .form-health-notice {
+    color: var(--ink);
+  }
+
+  .ink-soft-boost {
+    color: var(--ink);
+  }
+}
