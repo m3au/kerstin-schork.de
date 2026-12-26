@@ -3,9 +3,11 @@ import { SiteHeader } from "@/components/SiteHeader";
 
 export function LegalShell({
   title,
+  eyebrow = "Rechtliches",
   children,
 }: {
   title: string;
+  eyebrow?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -13,7 +15,7 @@ export function LegalShell({
       <SiteHeader />
       <main id="main-content" className="legal">
         <div className="wrap legal-copy">
-          <p className="eyebrow">Rechtliches</p>
+          <p className="eyebrow">{eyebrow}</p>
           <h1>{title}</h1>
           {children}
         </div>

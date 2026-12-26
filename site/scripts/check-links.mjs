@@ -22,7 +22,9 @@ async function walk(dir) {
 }
 
 function extractLinks(html) {
-  return [...html.matchAll(/\shref=["']([^"'#?]+)["']/gi)].map((m) => m[1]);
+  // href (links, stylesheets, icons) and src (scripts, images): a missing
+  // script chunk breaks hydration even when every href resolves.
+  return [...html.matchAll(/\s(?:href|src)=["']([^"'#?]+)["']/gi)].map((m) => m[1]);
 }
 
 function isSkippable(href) {
