@@ -5,30 +5,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialForm } from "@/components/TestimonialForm";
 import { FAQ_ITEMS } from "@/content/faq";
+import { homePageJsonLd } from "@/lib/jsonld";
 import { withBasePath } from "@/lib/paths";
-import { SITE, sitePublicUrl } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "MedicalBusiness",
-  name: SITE.name,
-  description:
-    "Mobile private Wundversorgung und produktneutrale Wundberatung im Raum Miltenberg und Amorbach.",
-  url: sitePublicUrl(),
-  telephone: SITE.phoneDisplay,
-  email: SITE.email,
-  image: `https://kerstin-schork.de${withBasePath("/images/kerstin-portrait.jpg")}`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.street,
-    postalCode: "63897",
-    addressLocality: "Miltenberg",
-    addressRegion: "Bayern",
-    addressCountry: "DE",
-  },
-  areaServed: ["Miltenberg", "Amorbach", "Kleinheubach", "Bürgstadt", "Churfranken"],
-  sameAs: [SITE.linkedIn],
-};
+const schema = homePageJsonLd();
 
 export function HomeContent() {
   return (
@@ -44,7 +25,9 @@ export function HomeContent() {
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow">Private mobile Wundversorgung in Miltenberg</p>
+              <p className="eyebrow">
+                Mobile Wundberatung &amp; Wundversorgung · Landkreis Miltenberg
+              </p>
               <h1>
                 Kerstin Schork
                 <em>
@@ -202,6 +185,10 @@ export function HomeContent() {
                   <img
                     src={withBasePath("/images/linen-still-life.jpg")}
                     alt="Leinen, eine ruhige Schale und Salbeiblätter im Tageslicht"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <figcaption>Ruhig, sorgfältig, ohne Eile.</figcaption>
                 </figure>
@@ -209,6 +196,10 @@ export function HomeContent() {
                   <img
                     src={withBasePath("/images/old-town-lane.jpg")}
                     alt="Stille Gasse mit Sandstein und Pflanzen in einer fränkischen Altstadt"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
                   />
                   <figcaption>Zu Hause, im vertrauten Umfeld.</figcaption>
                 </figure>
@@ -314,11 +305,11 @@ export function HomeContent() {
           <div className="wrap region-grid">
             <div className="reveal">
               <p className="eyebrow">Region</p>
-              <h2>Zu Hause im Raum Miltenberg und Amorbach.</h2>
+              <h2>Zu Hause im Landkreis Miltenberg und Churfranken.</h2>
               <p>
-                Die Hausbesuche finden im Churfranken statt: Miltenberg, Amorbach, Kleinheubach,
-                Bürgstadt und Umgebung. Ob ein Ort darüber hinaus möglich ist, klären wir vor dem
-                Termin.
+                Die Hausbesuche finden im Churfranken und Landkreis Miltenberg statt: Miltenberg,
+                Amorbach, Kleinheubach, Bürgstadt und Umgebung. Ob ein Ort darüber hinaus möglich
+                ist, klären wir vor dem Termin.
               </p>
               <ul className="region-list">
                 <li>Miltenberg</li>
@@ -331,6 +322,10 @@ export function HomeContent() {
               <img
                 src={withBasePath("/images/main-valley.jpg")}
                 alt="Ruhige Flusslandschaft im Maintal bei warmem Abendlicht"
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
               />
               <figcaption>Raum Miltenberg, Amorbach und das Maintal</figcaption>
             </figure>

@@ -28,7 +28,6 @@ async function syncProductionExport() {
     : null;
 
   for (const entry of await readdir(outDir, { withFileTypes: true })) {
-    if (entry.name === "robots.txt" || entry.name === "sitemap.xml") continue;
     const src = path.join(outDir, entry.name);
     const dest = path.join(repoRoot, entry.name);
     if (entry.isDirectory()) {
@@ -42,13 +41,28 @@ async function syncProductionExport() {
   if (cname) {
     await writeFile(path.join(repoRoot, "CNAME"), cname, "utf8");
   }
-  if (robots) {
-    const cleaned = robots
-      .split("\n")
-      .filter((line) => !line.includes("Disallow: /v2/"))
-      .join("\n")
-      .replace(/\n{3,}/g, "\n\n");
-    await writeFile(path.join(repoRoot, "robots.txt"), `${cleaned.trim()}\n`, "utf8");
+
+  for (const crawlFile of ["robots.txt", "sitemap.xml", "manifest.webmanifest"]) {
+    const built = path.join(outDir, crawlFile);
+    if (await exists(built)) {
+      let text = await readFile(built, "utf8");
+      if (crawlFile === "robots.txt") {
+        text = text
+          .split("\n")
+          .filter((line) => !line.includes("Disallow: /v2/"))
+          .join("\n")
+          .replace(/\n{3,}/g, "\n\n");
+        text = `${text.trim()}\n`;
+      }
+      await writeFile(path.join(repoRoot, crawlFile), text, "utf8");
+    } else if (crawlFile === "robots.txt" && robots) {
+      const cleaned = robots
+        .split("\n")
+        .filter((line) => !line.includes("Disallow: /v2/"))
+        .join("\n")
+        .replace(/\n{3,}/g, "\n\n");
+      await writeFile(path.join(repoRoot, "robots.txt"), `${cleaned.trim()}\n`, "utf8");
+    }
   }
 
   await rm(path.join(repoRoot, "v2"), { recursive: true, force: true });
