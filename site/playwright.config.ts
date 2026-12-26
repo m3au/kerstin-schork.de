@@ -1,7 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
+import path from "node:path";
 
 const PORT = Number(process.env.PLAYWRIGHT_PORT ?? 4173);
 const baseURL = `http://127.0.0.1:${PORT}`;
+const repoRoot = path.resolve(__dirname, "..");
 
 export default defineConfig({
   testDir: "e2e",
@@ -18,8 +20,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npx --yes serve out -l ${PORT}`,
-    cwd: __dirname,
+    command: `npx --yes serve "${repoRoot}" -l ${PORT}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
   },

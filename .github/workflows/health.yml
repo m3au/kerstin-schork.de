@@ -9,17 +9,22 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Check key pages and HTTPS
+      - name: Check production / and preview /v2
         run: |
           set -euo pipefail
           BASE="https://kerstin-schork.de"
-          for path in "/" "/impressum/" "/datenschutz/" "/barrierefreiheit/"; do
+          for path in "/" "/impressum/" "/datenschutz/"; do
             code=$(curl -sS -o /tmp/page.html -w "%{http_code}" "${BASE}${path}")
-            echo "${path} -> ${code}"
+            echo "production ${path} -> ${code}"
             test "$code" = "200"
-            grep -q "Kontaktanfrage\|Impressum\|Datenschutz\|Barrierefreiheit" /tmp/page.html
           done
-          curl -sSI "$BASE" | grep -qi "HTTP/.* 200"
-          echo "Contact form marker on homepage:"
-          curl -sS "${BASE}/" | grep -q 'name="contact"'
+          for path in "/v2/" "/v2/impressum/" "/v2/datenschutz/" "/v2/barrierefreiheit/"; do
+            code=$(curl -sS -o /tmp/v2.html -w "%{http_code}" "${BASE}${path}")
+            echo "preview ${path} -> ${code}"
+            test "$code" = "200"
+            grep -qi "noindex" /tmp/v2.html
+          done
+          curl -sS "${BASE}/robots.txt" | grep -q "Disallow: /v2/"
+          curl -sS "${BASE}/sitemap.xml" | grep -vq "/v2/"
+          curl -sS "${BASE}/v2/" | grep -q 'name="contact"'
           echo "All health checks passed."

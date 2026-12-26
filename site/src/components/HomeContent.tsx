@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TestimonialForm } from "@/components/TestimonialForm";
 import { FAQ_ITEMS } from "@/content/faq";
+import { withBasePath } from "@/lib/paths";
 import { SITE } from "@/lib/site";
 
 const schema = {
@@ -17,7 +18,7 @@ const schema = {
   url: SITE.url,
   telephone: SITE.phoneDisplay,
   email: SITE.email,
-  image: `${SITE.url}/images/kerstin-portrait.jpg`,
+  image: `https://kerstin-schork.de${withBasePath("/images/kerstin-portrait.jpg")}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: SITE.street,
@@ -71,7 +72,7 @@ export function HomeContent() {
             <figure className="portrait-card">
               <div className="portrait-frame">
                 <img
-                  src="/images/kerstin-portrait.jpg"
+                  src={withBasePath("/images/kerstin-portrait.jpg")}
                   alt="Porträt von Kerstin Schork, examinierte Altenpflegefachkraft und Wundexpertin"
                   width={864}
                   height={1152}
@@ -232,14 +233,14 @@ export function HomeContent() {
               </div>
               <figure>
                 <img
-                  src="/images/linen-still-life.jpg"
+                  src={withBasePath("/images/linen-still-life.jpg")}
                   alt="Leinen, eine ruhige Schale und Salbeiblätter im Tageslicht"
                 />
                 <figcaption>Ruhig, sorgfältig, ohne Eile.</figcaption>
               </figure>
               <figure>
                 <img
-                  src="/images/old-town-lane.jpg"
+                  src={withBasePath("/images/old-town-lane.jpg")}
                   alt="Stille Gasse mit Sandstein und Pflanzen in einer fränkischen Altstadt"
                 />
                 <figcaption>Zu Hause, im vertrauten Umfeld.</figcaption>
@@ -395,7 +396,7 @@ export function HomeContent() {
             </div>
             <figure className="region-photo reveal">
               <img
-                src="/images/main-valley.jpg"
+                src={withBasePath("/images/main-valley.jpg")}
                 alt="Ruhige Flusslandschaft im Maintal bei warmem Abendlicht"
               />
               <figcaption>Raum Miltenberg, Amorbach und das Maintal</figcaption>

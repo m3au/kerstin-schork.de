@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { BackToTop } from "@/components/BackToTop";
+import { withBasePath } from "@/lib/paths";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -16,7 +17,11 @@ const sourceSans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kerstin-schork.de"),
+  metadataBase: new URL("https://kerstin-schork.de/v2"),
+  robots: {
+    index: false,
+    follow: false,
+  },
   title: {
     default: "Kerstin Schork · Mobile Wundversorgung",
     template: "%s · Kerstin Schork",
@@ -32,7 +37,7 @@ export const metadata: Metadata = {
     locale: "de_DE",
     images: [
       {
-        url: "/og.jpg",
+        url: withBasePath("/og.jpg"),
         width: 1200,
         height: 630,
         alt: "Kerstin Schork, mobile Wundversorgung",
@@ -46,10 +51,10 @@ export const metadata: Metadata = {
     title: "Kerstin Schork · Mobile Wundversorgung",
     description:
       "Private mobile Wundversorgung zu Hause im Raum Miltenberg und Amorbach.",
-    images: ["/og.jpg"],
+    images: [withBasePath("/og.jpg")],
   },
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [{ url: withBasePath("/icon.svg"), type: "image/svg+xml" }],
   },
 };
 
