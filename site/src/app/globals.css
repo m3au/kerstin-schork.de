@@ -1,4 +1,5 @@
 @import "./base.css";
+@import "./editorial.css";
 
 /* UX improvements: compact motion control, form errors, back-to-top, CTA icons */
 
@@ -63,24 +64,16 @@ label.check-invalid {
 }
 
 .nav-access {
-  display: flex;
-  width: 100%;
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--line-soft);
+  display: none;
 }
 
-.nav-access .motion-toggle {
-  width: 100%;
-  justify-content: center;
+.utility .motion-toggle-compact {
+  display: inline-flex;
 }
 
 @media (min-width: 52rem) {
   .utility .motion-toggle-compact {
     display: inline-flex;
-  }
-
-  .nav-access {
-    display: none;
   }
 }
 

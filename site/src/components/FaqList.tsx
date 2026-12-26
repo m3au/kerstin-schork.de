@@ -39,7 +39,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
             </h3>
             <div
               id={panelId}
-              className="faq-panel"
+              className={`faq-panel${open ? " is-open" : ""}`}
               role="region"
               aria-labelledby={buttonId}
               hidden={!open}
