@@ -2,6 +2,11 @@
 
 :root {
   --line-hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  /* base.css defines these only on the unused Next font classes
+     .__variable_bea9d5 / .__variable_c6479f; define them on :root so
+     --font-sans / --font-serif resolve to the self-hosted webfonts. */
+  --font-source: "Source Sans 3", "Source Sans 3 Fallback";
+  --font-fraunces: "Fraunces", "Fraunces Fallback";
 }
 
 /* Forms (v2 polish, v1 palette) */

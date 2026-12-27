@@ -89,3 +89,60 @@ describe.skipIf(!existsSync(path.join(outDir, "index.html")))("exported CSS asse
   });
 });
 
+
+// base.css (captured from an earlier next/font build) defines --font-source and
+// --font-fraunces only on the Next font classes .__variable_bea9d5 /
+// .__variable_c6479f, which no page carries. They must also be defined on
+// :root, otherwise --font-sans / --font-serif are invalid and no webfont loads.
+
+function ruleBodies(css: string, selector: RegExp): string[] {
+  const bodies: string[] = [];
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (selector.test(m[1]!.trim())) bodies.push(m[2]!);
+  }
+  return bodies;
+}
+
+function declaration(bodies: string[], prop: string): string | null {
+  for (const body of bodies) {
+    const m = body.match(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`));
+    if (m) return m[1]!.trim();
+  }
+  return null;
+}
+
+function normalizeFamily(value: string): string {
+  // CSS escapes such as "Source Sans\\ 3" in @font-face become "source sans 3".
+  return value.replace(/\\(\s)/g, "$1").replace(/["']/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+describe.skipIf(!existsSync(path.join(outDir, "index.html")))("exported CSS font variables", () => {
+  it("defines --font-source and --font-fraunces on :root with the @font-face family names", async () => {
+    const cssFiles = await walk(path.join(outDir, "_next", "static", "css"), (n) => n.endsWith(".css"));
+    const css = (await Promise.all(cssFiles.map((f) => readFile(f, "utf8")))).join("\n");
+
+    const rootBodies = ruleBodies(css, /(^|,)\s*(:root|html)\s*(,|$)/);
+    expect(rootBodies.length).toBeGreaterThan(0);
+
+    const faceFamilies = new Set(
+      [...css.matchAll(/@font-face\s*\{([^}]*)\}/g)]
+        .map((m) => m[1]!.match(/font-family\s*:\s*([^;]+)/)?.[1] ?? "")
+        .map(normalizeFamily),
+    );
+
+    for (const [variable, family] of [
+      ["--font-source", "source sans 3"],
+      ["--font-fraunces", "fraunces"],
+    ] as const) {
+      const value = declaration(rootBodies, variable);
+      expect(value, `${variable} must be defined on :root`).not.toBeNull();
+      const first = normalizeFamily(value!.split(",")[0]!);
+      expect(first, `${variable} should start with ${family}`).toBe(family);
+      expect(faceFamilies.has(first), `${variable} must match an @font-face family`).toBe(true);
+    }
+
+    // --font-sans / --font-serif must resolve through those variables.
+    expect(declaration(rootBodies, "--font-sans")).toContain("var(--font-source)");
+    expect(declaration(rootBodies, "--font-serif")).toContain("var(--font-fraunces)");
+  });
+});

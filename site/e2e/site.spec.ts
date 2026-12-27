@@ -108,3 +108,50 @@ test.describe("live site / (mobile)", () => {
     await expect(page.locator('a[href^="tel:"]').first()).toBeVisible();
   });
 });
+test.describe("webfonts", () => {
+  test("self-hosted Source Sans 3 and Fraunces actually load and render", async ({ page }) => {
+    const fontResponses: { url: string; status: number }[] = [];
+    page.on("response", (res) => {
+      if (/\.woff2(\?|$)/.test(res.url())) fontResponses.push({ url: res.url(), status: res.status() });
+    });
+
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+
+    const fonts = await page.evaluate(() => {
+      const faces: { family: string; status: string }[] = [];
+      document.fonts.forEach((f) => faces.push({ family: f.family.replace(/["']/g, ""), status: f.status }));
+      const root = getComputedStyle(document.documentElement);
+      const h1 = document.querySelector("h1");
+      return {
+        faces,
+        sourceLoaded: document.fonts.check('16px "Source Sans 3"'),
+        frauncesLoaded: document.fonts.check('32px "Fraunces"'),
+        fontSource: root.getPropertyValue("--font-source").trim(),
+        fontFraunces: root.getPropertyValue("--font-fraunces").trim(),
+        fontSans: root.getPropertyValue("--font-sans").trim(),
+        fontSerif: root.getPropertyValue("--font-serif").trim(),
+        bodyFamily: getComputedStyle(document.body).fontFamily,
+        h1Family: h1 ? getComputedStyle(h1).fontFamily : "",
+      };
+    });
+
+    expect(fonts.fontSource).toContain("Source Sans 3");
+    expect(fonts.fontFraunces).toContain("Fraunces");
+    expect(fonts.fontSans).not.toBe("");
+    expect(fonts.fontSerif).not.toBe("");
+
+    const loadedWoff2 = fonts.faces.filter(
+      (f) => f.status === "loaded" && /^(Source Sans 3|Fraunces)$/.test(f.family),
+    );
+    expect(loadedWoff2.length, `loaded faces: ${JSON.stringify(fonts.faces)}`).toBeGreaterThan(0);
+    expect(fonts.sourceLoaded).toBe(true);
+    expect(fonts.frauncesLoaded).toBe(true);
+
+    expect(fontResponses.length, "browser must request webfont files").toBeGreaterThan(0);
+    for (const r of fontResponses) expect(r.status, r.url).toBe(200);
+
+    expect(fonts.bodyFamily).toContain("Source Sans 3");
+    expect(fonts.h1Family).toContain("Fraunces");
+  });
+});
