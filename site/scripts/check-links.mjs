@@ -94,6 +94,58 @@ for (const local of [...toCheck].sort()) {
   }
 }
 
+// Stylesheet url(...) references (e.g. /_next/static/media/*.woff2 webfonts)
+// are not visible to the HTML href/src scan above, so check them separately.
+async function walkCss(dir) {
+  let entries;
+  try {
+    entries = await readdir(dir, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const files = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walkCss(full)));
+    else if (entry.name.endsWith(".css")) files.push(full);
+  }
+  return files;
+}
+
+function cssUrls(css) {
+  return [...css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s][^)]*?))\s*\)/gi)].map(
+    (m) => (m[1] ?? m[2] ?? m[3] ?? "").trim(),
+  );
+}
+
+async function nonEmptyFile(p) {
+  try {
+    const s = await stat(p);
+    return s.isFile() && s.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+let cssRefs = 0;
+for (const cssFile of await walkCss(path.join(repoRoot, "_next", "static"))) {
+  const css = await readFile(cssFile, "utf8");
+  for (const ref of cssUrls(css)) {
+    if (!ref || ref.startsWith("data:") || ref.startsWith("#")) continue;
+    if (/^(?:[a-z]+:)?\/\//i.test(ref)) continue;
+    const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
+    if (!clean) continue;
+    const target = clean.startsWith("/")
+      ? path.join(repoRoot, clean.slice(1))
+      : path.resolve(path.dirname(cssFile), clean);
+    cssRefs += 1;
+    if (!(await nonEmptyFile(target))) {
+      console.error(`MISSING CSS asset ${ref} referenced by ${path.relative(repoRoot, cssFile)}`);
+      failed = true;
+    }
+  }
+}
+
 const robots = await readFile(robotsPath, "utf8");
 if (robots.includes("Disallow: /v2/")) {
   console.error("robots.txt still disallows /v2/ — remove after retiring preview");
@@ -121,5 +173,5 @@ for (const url of [...external].sort()) {
 
 if (failed) process.exit(1);
 console.log(
-  `Link check OK: ${toCheck.size} internal targets, ${external.size} external URLs, no /v2/ references`,
+  `Link check OK: ${toCheck.size} internal targets, ${cssRefs} CSS url() assets, ${external.size} external URLs, no /v2/ references`,
 );
